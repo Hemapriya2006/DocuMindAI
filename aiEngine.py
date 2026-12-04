@@ -46,189 +46,89 @@ def callAI(prompt):
 # It uses only confirmed project information.
 # ============================================================
 
+
+
+    
 def createSafeReport(projectData):
 
-    title = projectData["project"]["title"]
+    project = projectData["project"]
+
+    title = project["title"]
+    description = project.get("description", "")
+    problem = project.get("problem_statement", "")
+    objectives = project.get("objectives", "")
 
     technologies = ", ".join(
-        projectData["technologies"]
+        projectData.get("technologies", [])
     )
 
     report = f"""
 Abstract
 
-The project titled "{title}" is an academic project aimed at
-developing a system for classifying waste from images and
-supporting proper waste segregation. The confirmed
-technologies for the project are {technologies}. Detailed
-implementation information has not yet been specified.
+The project titled "{title}" focuses on {description}.
+The problem addressed by the project is {problem}.
+The confirmed technologies include {technologies}.
+Detailed implementation and evaluation information will
+only be documented when it is provided.
 
 Introduction
 
-Waste management is an important aspect of maintaining a
-clean and sustainable campus environment. Proper segregation
-of waste can help improve waste management practices. The
-project focuses on the application of artificial intelligence
-to support waste classification from images.
+{description}
 
 Problem Statement
 
-Manual identification and segregation of waste can require
-human effort and may lead to incorrect classification. The
-project aims to address this problem by developing a system
-that can support waste classification from images.
+{problem}
 
 Objectives
 
-1. To develop an AI-based system for waste classification
-   from images.
-
-2. To support proper waste segregation in campus
-   environments.
-
-3. To develop the system using the confirmed technologies.
-
-4. To provide a basis for further development and evaluation
-   of the proposed project.
+{objectives}
 
 Existing System
 
-Existing waste segregation practices may involve manual
-identification and sorting of waste materials. Such processes
-can require human effort and may result in inconsistent
-classification.
+The existing approach and its limitations are related to
+the problem described for {title}. A detailed comparison
+of existing systems requires additional information.
 
 Proposed System
 
-The proposed system is described as an AI-based system
-designed to classify waste from images and support proper
-waste segregation.
-
+The proposed project, {title}, focuses on {description}.
 The confirmed technologies are {technologies}.
-
-Specific information regarding the algorithm, AI or ML model,
-dataset, dataset source, training procedure, user interface,
-deployment method and detailed implementation has not yet
-been provided.
+Specific implementation details will not be assumed.
 
 Methodology
 
 [INFORMATION REQUIRED]
 
-The detailed methodology has not yet been specified.
-Information regarding the algorithm, model, dataset,
-training method and evaluation procedure is required before
-these implementation details can be documented.
+Detailed information regarding the methodology,
+algorithms, models, datasets and implementation is
+required.
 
 Expected Results
 
 [INFORMATION REQUIRED]
 
-Experimental results and numerical evaluation values have
-not yet been provided. Therefore, no accuracy, precision,
-recall, F1-score or other numerical performance values are
-reported.
+Experimental results and numerical evaluation values
+have not yet been provided. Therefore, no performance
+values are reported.
 
 Conclusion
 
-The {title} project aims to support proper waste segregation
-by classifying waste from images. The project currently has
-confirmed information regarding its purpose and technologies,
-while several implementation and evaluation details remain
-to be specified.
+The project {title} addresses the following problem:
+{problem}
+
+The project description and confirmed technologies
+provide the available basis for this report. Further
+implementation and evaluation details remain to be
+specified.
 
 Future Scope
 
-Future work could include specifying the technical
-methodology, selecting and documenting an appropriate model,
-preparing a suitable dataset, conducting experiments and
-evaluating the developed system. These are future
-possibilities and are not considered implemented features
-of the current project.
+Future work could include documenting the detailed
+methodology, implementation and experimental evaluation
+as the project progresses.
 """
 
     return report.strip()
-
-
-# ============================================================
-# HELPER
-# ============================================================
-
-def isFuturePossibility(sentence):
-
-    futurePatterns = [
-
-        r"\bfuture work could\b",
-        r"\bfuture work may\b",
-        r"\bfuture work might\b",
-
-        r"\bfuture versions may\b",
-        r"\bfuture versions might\b",
-
-        r"\ban extension could\b",
-        r"\ban extension may\b",
-        r"\ban extension might\b",
-
-        r"\bfuture scope\b",
-
-        r"\bcould explore\b",
-        r"\bcould involve\b",
-        r"\bcould include\b",
-        r"\bcould be developed\b",
-        r"\bcould be implemented\b",
-
-        r"\bmay consider\b",
-        r"\bmay include\b",
-        r"\bmay involve\b",
-        r"\bmay be developed\b",
-        r"\bmay be implemented\b",
-
-        r"\bmight consider\b",
-        r"\bmight include\b",
-        r"\bmight involve\b",
-
-        r"\bcan be explored in future\b",
-        r"\bin future\b",
-        r"\bin future work\b",
-        r"\bfor future work\b"
-    ]
-
-    for pattern in futurePatterns:
-
-        if re.search(
-            pattern,
-            sentence,
-            re.IGNORECASE
-        ):
-            return True
-
-    return False
-
-
-# ============================================================
-# SENTENCE HELPERS
-# ============================================================
-
-def splitSentences(text):
-
-    return re.split(
-        r"(?<=[.!?])\s+",
-        text
-    )
-
-
-def containsPattern(text, patterns):
-
-    for pattern in patterns:
-
-        if re.search(
-            pattern,
-            text,
-            re.IGNORECASE
-        ):
-            return True
-
-    return False
 
 
 # ============================================================

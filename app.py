@@ -237,7 +237,8 @@ def generate():
 
         createReport(
             report,
-            output_file
+            output_file,
+            title
         )
 
     except Exception as error:

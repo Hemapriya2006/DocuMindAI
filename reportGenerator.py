@@ -206,7 +206,8 @@ def addBulletItem(document, text):
 
 def createReport(
     reportText,
-    fileName="DocuMindReport.docx"
+    fileName="DocuMindReport.docx",
+    projectTitle="Project Report"
 ):
 
     # --------------------------------------------------------
@@ -297,8 +298,7 @@ def createReport(
     paragraph.paragraph_format.space_after = Pt(35)
 
     run = paragraph.add_run(
-        "AI-Based Campus Waste Classification System"
-    )
+        projectTitle)
 
     run.bold = True
     run.font.name = "Times New Roman"

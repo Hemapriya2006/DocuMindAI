@@ -52,7 +52,15 @@ def buildFactInformation(projectData):
         "Project Description: " +
         projectData["project"]["description"]
     )
+    confirmedFacts.append(
+    "Problem Statement: " +
+    projectData["project"]["problem_statement"]
+)
 
+    confirmedFacts.append(
+    "Objectives: " +
+    projectData["project"]["objectives"]
+)
     confirmedFacts.append(
         "Technologies: " +
         ", ".join(projectData["technologies"])
